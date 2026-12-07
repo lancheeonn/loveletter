@@ -10,10 +10,8 @@ window.LETTER_CONFIG = {
   dateLabel: "December 2026",
   greeting: "Dear Joey,",
   paragraphs: [
-    "I wanted to make something small and quiet that belongs only to us, somewhere you can open on your phone whenever you miss me or just need a reminder of how much you mean to me.",
-    "It is funny how the best parts of my days are usually the simplest ones. Hearing about your day, laughing at the little things nobody else would understand, and just knowing you are there makes everything feel lighter.",
-    "Thank you for being so patient, so kind, and so effortlessly yourself. Even on the busy or tiring days, thinking of you is always the easiest way for me to smile.",
-    "No matter how hectic life gets or how many days pass, you are still my favorite person to come back to, my favorite person to talk to, and the one I want to share every small moment with."
+    "You asked me to write you an email, so I decided to make this page and send you this letter instead. I really enjoy all the time we spend together, even the simple stuff like walking around shopping with you, going out, or just chilling and watching YouTube and movies together.",
+    "Honestly, one of my favorite things is just going to a cafe with you while you study and I do my own stuff. We don't even have to be talking the whole time, it's just really nice having you there next to me. I don't say it enough, so I wanted to make sure you actually hear it. I love you a lot, and I'm really lucky to have you. Whenever you want a reminder, you can always just come back here and open this again."
   ],
   closing: "Always yours,",
   signature: "Onn"
