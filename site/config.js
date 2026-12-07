@@ -5,7 +5,7 @@
 window.LETTER_CONFIG = {
   recipientName: "Joey",
   senderName: "Onn",
-  passcode: "0424",
+  passcode: "2404",
   passcodeHint: "Our special date",
   dateLabel: "December 2026",
   greeting: "Dear Joey,",
