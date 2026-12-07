@@ -1,0 +1,701 @@
+:root {
+  --bg-silk: #1B1716;
+  --bg-silk-light: #2A2220;
+  --paper-ivory: #FBF7F0;
+  --paper-edge: #EAE0D0;
+  --envelope-linen: #EDE3D4;
+  --envelope-inner: #DFD0BC;
+  --envelope-shadow: #CBB9A1;
+  --wax-crimson: #8C232C;
+  --wax-crimson-dark: #61141B;
+  --wax-crimson-highlight: #B33B45;
+  --ink-primary: #2A211E;
+  --ink-muted: #7A6B63;
+  --ink-light: #F5EFE6;
+  --ink-light-muted: rgba(245, 239, 230, 0.62);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-script: "Cormorant Garamond", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  background-color: var(--bg-silk);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+  background-color: var(--bg-silk);
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Ambient Backdrop */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(140, 35, 44, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(237, 227, 212, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(180, 120, 90, 0.08) 0%, transparent 50%);
+}
+
+.motes {
+  position: absolute;
+  inset: 0;
+}
+
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(251, 247, 240, 0.28);
+  opacity: 0;
+  animation: float-mote var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes float-mote {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--alpha, 0.35);
+  }
+  85% {
+    opacity: var(--alpha, 0.35);
+  }
+  100% {
+    transform: translate3d(var(--drift, 16px), -28vh, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.stage.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* =========================================================
+   STAGE 1: PASSCODE LOCK SCREEN
+   ========================================================= */
+.stage-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(2rem, 8dvh, 4.5rem));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(1.5rem, 5dvh, 3rem));
+  padding-inline: 1.5rem;
+}
+
+.lock-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lock-crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(140, 35, 44, 0.22);
+  border: 1px solid rgba(251, 247, 240, 0.14);
+  color: #D96B73;
+  margin-bottom: 0.9rem;
+}
+
+.lock-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--ink-light);
+}
+
+.lock-subtitle {
+  margin: 0.25rem 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--ink-light-muted);
+  letter-spacing: 0.01em;
+}
+
+.passcode-dots {
+  display: flex;
+  gap: 1.15rem;
+  margin-bottom: 0.65rem;
+}
+
+.passcode-dots.is-error {
+  animation: shake-dots 380ms var(--ease-out);
+}
+
+@keyframes shake-dots {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 239, 230, 0.52);
+  background: transparent;
+  transition:
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.dot.is-filled {
+  background-color: var(--ink-light);
+  border-color: var(--ink-light);
+  transform: scale(1.1);
+}
+
+.passcode-hint {
+  margin: 0.35rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  color: rgba(245, 239, 230, 0.45);
+  transition: opacity 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.passcode-hint.is-error {
+  color: #E27A82;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  gap: 14px 22px;
+  justify-content: center;
+  align-items: center;
+}
+
+.keypad-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 110ms var(--ease-out),
+    background-color 140ms var(--ease-out);
+}
+
+.keypad-btn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .keypad-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.keypad-btn .digit {
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-light);
+}
+
+.keypad-btn .letters {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(245, 239, 230, 0.55);
+  margin-top: 2px;
+}
+
+.keypad-action {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: rgba(245, 239, 230, 0.78);
+}
+
+.keypad-action:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-height: 670px) {
+  .keypad {
+    grid-template-columns: repeat(3, 66px);
+    gap: 10px 18px;
+  }
+  .keypad-btn {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+/* =========================================================
+   STAGE 2: SEALED WAX ENVELOPE
+   ========================================================= */
+.stage-envelope {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.envelope-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 350px;
+}
+
+.envelope-wrapper {
+  width: 100%;
+  perspective: 1200px;
+  transition: transform 500ms var(--ease-out);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.48 / 1;
+  border-radius: 10px;
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.48),
+    0 6px 16px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--envelope-inner) 0%, #D2C0A8 100%);
+  z-index: 1;
+}
+
+/* Inner folded letter card peeking out when opened */
+.envelope-letter-peek {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  bottom: 10%;
+  background: var(--paper-ivory);
+  border-radius: 6px;
+  padding: 18px 20px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transform: translateY(0);
+  transition: transform 620ms var(--ease-out);
+}
+
+.peek-line {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(42, 33, 30, 0.09);
+  margin-bottom: 10px;
+}
+
+.peek-line-short {
+  width: 42%;
+  margin-bottom: 14px;
+  background: rgba(140, 35, 44, 0.18);
+}
+
+/* Front pocket of envelope */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, transparent 50%),
+    linear-gradient(180deg, var(--envelope-linen) 0%, #E3D6C3 100%);
+  clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14%;
+}
+
+.envelope-address {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-primary);
+}
+
+.envelope-to-label {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.envelope-recipient {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1;
+}
+
+/* Top triangular flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 560ms var(--ease-out);
+  background:
+    linear-gradient(180deg, #F2E9DB 0%, var(--envelope-linen) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  filter: drop-shadow(0 4px 6px rgba(42, 33, 30, 0.16));
+}
+
+/* Wax Seal Button */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 5;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    var(--wax-crimson-highlight) 0%,
+    var(--wax-crimson) 48%,
+    var(--wax-crimson-dark) 100%
+  );
+  box-shadow:
+    0 8px 18px rgba(27, 10, 12, 0.45),
+    inset 0 2px 4px rgba(255, 220, 220, 0.25),
+    inset 0 -3px 6px rgba(40, 5, 8, 0.45);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 160ms var(--ease-out),
+    opacity 280ms var(--ease-out);
+}
+
+.wax-seal:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wax-seal:hover {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+.wax-seal-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 230, 230, 0.25);
+  box-shadow: inset 0 2px 4px rgba(40, 5, 8, 0.4);
+  display: grid;
+  place-items: center;
+  color: rgba(255, 235, 235, 0.88);
+}
+
+.envelope-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-light-muted);
+  transition: opacity 240ms var(--ease-out);
+}
+
+/* Opening Animation State */
+.envelope.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.84);
+  pointer-events: none;
+}
+
+.envelope.is-opening .envelope-flap {
+  transform: rotateX(-175deg);
+  z-index: 1;
+}
+
+.envelope.is-opening .envelope-letter-peek {
+  transform: translateY(-48%);
+  transition-delay: 180ms;
+}
+
+.envelope-scene.is-opening .envelope-hint {
+  opacity: 0;
+}
+
+/* =========================================================
+   STAGE 3: TEXTURED LOVE LETTER
+   ========================================================= */
+.stage-letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.letter-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(1.25rem, 4dvh, 2.5rem) 1rem calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.letter-paper {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--paper-ivory);
+  background-image:
+    radial-gradient(rgba(140, 110, 80, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(235, 224, 205, 0.25) 100%);
+  background-size: 18px 18px, 100% 100%;
+  color: var(--ink-primary);
+  border-radius: 6px;
+  border: 1px solid var(--paper-edge);
+  padding: clamp(1.75rem, 5vw, 2.5rem) clamp(1.5rem, 6vw, 2.25rem);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.42),
+    0 2px 10px rgba(0, 0, 0, 0.18);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.letter-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.letter-date {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.letter-divider {
+  width: 36px;
+  height: 1.5px;
+  background: rgba(140, 35, 44, 0.35);
+}
+
+.letter-greeting {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink-primary);
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 1.07rem;
+  line-height: 1.72;
+  color: var(--ink-primary);
+}
+
+.letter-paragraph {
+  margin: 0 0 1.2rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.letter-paragraph.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-footer {
+  margin-top: 1.8rem;
+  padding-top: 0.5rem;
+}
+
+.letter-closing {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.letter-signature {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 2.1rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--wax-crimson);
+  line-height: 1.1;
+}
+
+.letter-actions {
+  margin-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.fold-btn {
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-light-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.fold-btn:active {
+  transform: scale(0.96);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-light);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fold-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--ink-light);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .mote {
+    display: none;
+  }
+
+  .stage,
+  .envelope-flap,
+  .envelope-letter-peek,
+  .wax-seal,
+  .letter-paragraph {
+    transition-duration: 180ms;
+    transition-delay: 0ms !important;
+  }
+
+  .stage,
+  .letter-paragraph {
+    transform: none !important;
+  }
+
+  .envelope.is-opening .envelope-flap {
+    transform: none;
+    opacity: 0;
+  }
+
+  .envelope.is-opening .envelope-letter-peek {
+    transform: none;
+  }
+
+  .passcode-dots.is-error {
+    animation: none;
+  }
+}

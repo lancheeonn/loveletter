@@ -1,0 +1,14 @@
+name = "joey-love-letter-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# 1. Set this to your GitHub Pages root URL (without trailing slash)
+GITHUB_PAGES_ORIGIN = "https://lancheeonn.github.io"
+# 2. If your repo is NOT username.github.io, set this to "/your-repo-name"
+GITHUB_PAGES_BASE_PATH = "/loveletter"
+
+# 3. Uncomment and set your custom domain route in Cloudflare:
+# routes = [
+#   { pattern = "letter.yourdomain.com/*", zone_name = "yourdomain.com" }
+# ]
